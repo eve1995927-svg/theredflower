@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資金管理 | 紅花實驗室</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="main-header"></header>
+
+<section style="background:var(--surface);border-bottom:1px solid var(--border);padding:32px 32px 28px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="font-size:11px;color:var(--red);letter-spacing:3px;margin-bottom:8px;">BANKROLL MANAGEMENT</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:4px;color:#fff;">資金管理策略</div>
+    <div style="font-size:13px;color:var(--muted);letter-spacing:1px;margin-top:6px;">保守 / 標準 / 激進 · Kelly 公式 · 單場上限 · 風險控制</div>
+  </div>
+</section>
+
+<div class="page-wrap">
+  <div class="two-col">
+    <div>
+
+      <!-- CALCULATOR -->
+      <div class="sec-head mb16"><h2>下注計算器</h2><div class="sec-line"></div><div class="sec-badge">KELLY</div></div>
+      <div style="background:var(--surface);border:1px solid var(--border-sub);padding:24px;margin-bottom:24px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+          <div>
+            <label style="font-size:11px;color:var(--muted);letter-spacing:2px;display:block;margin-bottom:8px;">總本金 (NT$)</label>
+            <input type="number" id="bankroll" value="10000" style="width:100%;background:var(--surface2);border:1px solid var(--border-sub);color:#fff;padding:10px 14px;font-size:16px;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;outline:none;" oninput="calcBet()">
+          </div>
+          <div>
+            <label style="font-size:11px;color:var(--muted);letter-spacing:2px;display:block;margin-bottom:8px;">賠率 (歐式)</label>
+            <input type="number" id="odds-input" value="1.90" step="0.05" style="width:100%;background:var(--surface2);border:1px solid var(--border-sub);color:#fff;padding:10px 14px;font-size:16px;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;outline:none;" oninput="calcBet()">
+          </div>
+          <div>
+            <label style="font-size:11px;color:var(--muted);letter-spacing:2px;display:block;margin-bottom:8px;">AI 勝率預測 (%)</label>
+            <input type="number" id="win-prob" value="60" min="1" max="99" style="width:100%;background:var(--surface2);border:1px solid var(--border-sub);color:#fff;padding:10px 14px;font-size:16px;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;outline:none;" oninput="calcBet()">
+          </div>
+          <div>
+            <label style="font-size:11px;color:var(--muted);letter-spacing:2px;display:block;margin-bottom:8px;">風險等級</label>
+            <select id="risk-level" style="width:100%;background:var(--surface2);border:1px solid var(--border-sub);color:#fff;padding:10px 14px;font-size:14px;outline:none;" onchange="calcBet()">
+              <option value="0.25">保守 (Kelly × 0.25)</option>
+              <option value="0.5" selected>標準 (Kelly × 0.5)</option>
+              <option value="1">激進 (Full Kelly)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- RESULT -->
+        <div style="background:var(--surface2);border:1px solid var(--border);padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+          <div style="text-align:center;">
+            <div style="font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:6px;">建議下注</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--red);letter-spacing:2px;" id="bet-amount">NT$ 0</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:6px;">佔本金</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;letter-spacing:2px;" id="bet-pct">0%</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:6px;">預期獲利</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--green);letter-spacing:2px;" id="expected-profit">NT$ 0</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;padding:12px 16px;background:rgba(232,0,26,0.07);border:1px solid rgba(232,0,26,0.2);">
+          <div id="kelly-note" style="font-size:12px;color:#bbb;line-height:1.8;"></div>
+        </div>
+      </div>
+
+      <!-- TODAY'S PLAN -->
+      <div class="sec-head mb16"><h2>今日下注計畫</h2><div class="sec-line"></div><div class="sec-badge">AI PLAN</div></div>
+      <div class="ai-box mb24">
+        <div class="ai-box-title">DAILY BETTING PLAN</div>
+        <div id="ai-daily-plan"><div class="ai-loading">AI 生成今日資金配置計畫</div></div>
+      </div>
+
+      <!-- STRATEGY CARDS -->
+      <div class="sec-head mb16"><h2>下注策略</h2><div class="sec-line"></div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;">
+        <div style="background:var(--surface);border:1px solid rgba(34,197,94,0.2);padding:18px;">
+          <div style="font-size:10px;color:var(--green);letter-spacing:2px;margin-bottom:10px;">保守策略</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;margin-bottom:6px;">1-2%</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.8;">
+            · 每場最高 2%<br>
+            · 只押信心 ★★★★+<br>
+            · 低風險玩法優先<br>
+            · 連輸 5 場停手
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1px solid rgba(245,158,11,0.2);padding:18px;">
+          <div style="font-size:10px;color:var(--amber);letter-spacing:2px;margin-bottom:10px;">標準策略</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;margin-bottom:6px;">2-5%</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.8;">
+            · Kelly × 0.5 計算<br>
+            · 信心 ★★★+ 才押<br>
+            · 單日上限 10%<br>
+            · 連輸 3 場降注
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1px solid rgba(232,0,26,0.2);padding:18px;">
+          <div style="font-size:10px;color:var(--red);letter-spacing:2px;margin-bottom:10px;">激進策略</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;margin-bottom:6px;">5-10%</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.8;">
+            · Full Kelly 計算<br>
+            · ★★★★★ 場次<br>
+            · 強力盤口支撐<br>
+            · ⚠ 高風險高報酬
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div>
+
+      <!-- AI 資金建議 -->
+      <div class="sec-head mb16"><h2>AI 資金建議</h2><div class="sec-line"></div></div>
+      <div class="card mb24">
+        <div id="ai-bankroll-advice"><div class="ai-loading" style="font-size:12px;">生成今日資金建議</div></div>
+      </div>
+
+      <!-- 黃金法則 -->
+      <div class="sec-head mb16"><h2>黃金法則</h2><div class="sec-line"></div></div>
+      <div class="card mb24">
+        <div style="font-size:12px;line-height:2.2;color:#bbb;">
+          <div style="color:var(--gold);font-weight:500;margin-bottom:4px;">1. 不梭哈</div>
+          <div style="margin-bottom:10px;font-size:11px;">任何一場最高 10%，大數定律需要樣本</div>
+          <div style="color:var(--gold);font-weight:500;margin-bottom:4px;">2. 連輸降注</div>
+          <div style="margin-bottom:10px;font-size:11px;">連輸 3 場將注碼減半，重新評估判斷</div>
+          <div style="color:var(--gold);font-weight:500;margin-bottom:4px;">3. 不追單</div>
+          <div style="margin-bottom:10px;font-size:11px;">輸了不要加倍下一場，這是最快破產的方式</div>
+          <div style="color:var(--gold);font-weight:500;margin-bottom:4px;">4. 設置停損</div>
+          <div style="margin-bottom:10px;font-size:11px;">單日虧損超過 20% 立即停止，保留本金</div>
+          <div style="color:var(--gold);font-weight:500;margin-bottom:4px;">5. 記錄所有下注</div>
+          <div style="font-size:11px;">追蹤勝率與 ROI，找出最有把握的玩法</div>
+        </div>
+      </div>
+
+      <!-- 今日風險警告 -->
+      <div class="sec-head mb16"><h2>今日風險警告</h2><div class="sec-line"></div><div class="sec-badge" style="background:rgba(232,0,26,0.2);border-color:var(--red);">⚠</div></div>
+      <div class="card">
+        <div id="ai-risk-warning"><div class="ai-loading" style="font-size:12px;">分析今日賽事風險</div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer id="main-footer"></footer>
+<script src="app.js"></script>
+<script>
+function calcBet() {
+  const bankroll = parseFloat(document.getElementById('bankroll').value) || 0;
+  const odds = parseFloat(document.getElementById('odds-input').value) || 1.9;
+  const winPct = parseFloat(document.getElementById('win-prob').value) / 100 || 0.6;
+  const kellyMult = parseFloat(document.getElementById('risk-level').value) || 0.5;
+
+  const p = winPct;
+  const q = 1 - p;
+  const b = odds - 1;
+  const kelly = Math.max(0, (b * p - q) / b);
+  const fraction = kelly * kellyMult;
+  const betAmt = Math.round(bankroll * fraction);
+  const betPct = (fraction * 100).toFixed(1);
+  const profit = Math.round(betAmt * b);
+
+  document.getElementById('bet-amount').textContent = `NT$ ${betAmt.toLocaleString()}`;
+  document.getElementById('bet-pct').textContent = `${betPct}%`;
+  document.getElementById('expected-profit').textContent = `NT$ ${profit.toLocaleString()}`;
+
+  const note = kelly <= 0
+    ? '⚠ Kelly 公式顯示此押注無正期望值，建議跳過此場。'
+    : `Kelly 公式建議佔本金 ${(kelly*100).toFixed(1)}%，套用 ${(kellyMult*100).toFixed(0)}% 系數後為 ${betPct}%。${
+        fraction > 0.1 ? ' ⚠ 超過 10%，建議分散風險。' : ''
+      }`;
+  document.getElementById('kelly-note').textContent = note;
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  calcBet();
+
+  const sys = '你是賭球資金管理顧問，繁體中文，精簡實用，列點格式。';
+
+  renderAI('ai-daily-plan', sys,
+    '今日 2026 世界盃有多場賽事，請建議今日整體資金配置：哪場主押、哪場小注、哪場跳過？格式：場次 | 建議注碼% | 理由一句');
+
+  renderAI('ai-bankroll-advice', sys,
+    '今日世界盃賽事整體而言風險高還是低？適合保守還是積極操作？2-3句建議。');
+
+  renderAI('ai-risk-warning', sys,
+    '今日世界盃有哪些陷阱或高風險情況需要注意？例如誘盤、熱門過熱、傷兵未明等。列出2-3個警告。');
+});
+</script>
+</body>
+</html>

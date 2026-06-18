@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>賽事分析 | 紅花實驗室</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="main-header"></header>
+
+<!-- MATCH HERO -->
+<section style="background:var(--surface);border-bottom:1px solid var(--border);padding:36px 32px;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 20% 50%,rgba(232,0,26,0.1) 0%,transparent 60%);pointer-events:none;"></div>
+  <div style="max-width:1200px;margin:0 auto;position:relative;z-index:1;">
+    <div style="font-size:11px;color:var(--red);letter-spacing:3px;margin-bottom:16px;" id="match-meta">載入中...</div>
+    <!-- SCORE DISPLAY -->
+    <div style="display:flex;align-items:center;gap:24px;margin-bottom:20px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span style="font-size:48px;" id="flag-home">🇧🇷</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:3px;color:#fff;" id="name-home">巴西</div>
+          <div style="font-size:11px;color:var(--muted);" id="rank-home">FIFA #1</div>
+        </div>
+      </div>
+      <div style="text-align:center;padding:0 20px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--muted);letter-spacing:8px;">VS</div>
+        <div style="font-size:10px;color:var(--red);letter-spacing:2px;" id="match-time">06/18 19:00</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-direction:row-reverse;">
+        <span style="font-size:48px;" id="flag-away">🇲🇽</span>
+        <div style="text-align:right;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:3px;color:#fff;" id="name-away">墨西哥</div>
+          <div style="font-size:11px;color:var(--muted);" id="rank-away">FIFA #12</div>
+        </div>
+      </div>
+    </div>
+    <!-- Quick picks strip -->
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <div style="background:rgba(232,0,26,0.15);border:1px solid rgba(232,0,26,0.35);padding:8px 16px;">
+        <div style="font-size:10px;color:var(--red);letter-spacing:2px;">主推</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:#fff;letter-spacing:2px;" id="main-pick">小球 2.5</div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border-sub);padding:8px 16px;">
+        <div style="font-size:10px;color:var(--muted);letter-spacing:2px;">信心</div>
+        <div class="stars">★★★★☆</div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border-sub);padding:8px 16px;">
+        <div style="font-size:10px;color:var(--muted);letter-spacing:2px;">風險</div>
+        <span class="risk low" id="risk-badge">低</span>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border-sub);padding:8px 16px;">
+        <div style="font-size:10px;color:var(--muted);letter-spacing:2px;">建議本金</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--green);">3%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page-wrap">
+  <div class="two-col">
+    <div>
+
+      <!-- AI 完整分析 -->
+      <div class="sec-head mb16"><h2>AI 完整分析</h2><div class="sec-line"></div><div class="sec-badge">DEEP DIVE</div></div>
+      <div class="ai-box mb24">
+        <div class="ai-box-title">FULL MATCH ANALYSIS</div>
+        <div id="ai-full"><div class="ai-loading">生成完整賽事分析</div></div>
+      </div>
+
+      <!-- ALL PICKS TABLE -->
+      <div class="sec-head mb16"><h2>各玩法推薦</h2><div class="sec-line"></div></div>
+      <div style="background:var(--surface);border:1px solid var(--border-sub);margin-bottom:24px;overflow-x:auto;">
+        <table class="odds-table" style="min-width:500px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding-left:16px;">玩法</th>
+              <th>推薦</th>
+              <th>信心</th>
+              <th>風險</th>
+              <th>建議%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="text-align:left;padding-left:16px;color:#ccc;">大/小球</td><td class="odds-highlight">小 2.5</td><td><span style="color:var(--gold);">★★★★</span></td><td><span class="risk low">低</span></td><td style="color:var(--green);">3%</td></tr>
+            <tr><td style="text-align:left;padding-left:16px;color:#ccc;">讓球</td><td class="odds-highlight">主 -0.5</td><td><span style="color:var(--gold);">★★★</span></td><td><span class="risk mid">中</span></td><td style="color:var(--amber);">2%</td></tr>
+            <tr><td style="text-align:left;padding-left:16px;color:#ccc;">獨贏</td><td class="odds-highlight">主勝</td><td><span style="color:var(--gold);">★★★★</span></td><td><span class="risk low">低</span></td><td style="color:var(--green);">3%</td></tr>
+            <tr><td style="text-align:left;padding-left:16px;color:#ccc;">雙方進球</td><td class="odds-highlight">否</td><td><span style="color:var(--gold);">★★★</span></td><td><span class="risk mid">中</span></td><td style="color:var(--amber);">1%</td></tr>
+            <tr><td style="text-align:left;padding-left:16px;color:#ccc;">上半場</td><td class="odds-highlight">小 1</td><td><span style="color:var(--gold);">★★★</span></td><td><span class="risk low">低</span></td><td style="color:var(--green);">2%</td></tr>
+            <tr><td style="text-align:left;padding-left:16px;color:#ccc;">角球</td><td class="odds-highlight">大 8.5</td><td><span style="color:var(--gold);">★★</span></td><td><span class="risk high">高</span></td><td style="color:var(--red);">1%</td></tr>
+            <tr><td style="text-align:left;padding-left:16px;color:#ccc;">波膽</td><td class="odds-highlight">1:0</td><td><span style="color:var(--gold);">★★</span></td><td><span class="risk high">高</span></td><td style="color:var(--red);">1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- AI CONCLUSION BOX -->
+      <div class="sec-head mb16"><h2>AI 結論</h2><div class="sec-line"></div><div class="sec-badge">FINAL VERDICT</div></div>
+      <div class="ai-box">
+        <div class="ai-box-title">FINAL AI VERDICT</div>
+        <div id="ai-verdict"><div class="ai-loading">生成最終結論</div></div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div>
+
+      <!-- Odds Movement -->
+      <div class="sec-head mb16"><h2>即時盤口</h2><div class="sec-line"></div></div>
+      <div class="card mb24">
+        <div style="font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:12px;">讓球</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:12px;color:#ccc;">初盤</span><span style="font-size:14px;color:#fff;">主 -0.75</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span style="font-size:12px;color:#ccc;">即時</span><span style="font-size:16px;font-weight:500;color:var(--amber);">主 -1 ↑</span>
+        </div>
+        <div style="font-size:11px;color:var(--green);padding:8px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.15);">資金流向主隊，讓球升，市場信心強</div>
+
+        <div style="margin-top:14px;font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:12px;">大/小球</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:12px;color:#ccc;">初盤</span><span style="font-size:14px;color:#fff;">2.75</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span style="font-size:12px;color:#ccc;">即時</span><span style="font-size:16px;font-weight:500;color:var(--amber);">2.5 ↓</span>
+        </div>
+        <div style="font-size:11px;color:var(--red);padding:8px;background:rgba(232,0,26,0.06);border:1px solid rgba(232,0,26,0.15);">大小線下移，市場偏小球，符合主推</div>
+      </div>
+
+      <!-- Injury -->
+      <div class="sec-head mb16"><h2>傷病快報</h2><div class="sec-line"></div></div>
+      <div class="card mb24">
+        <div id="ai-injury-quick"><div class="ai-loading" style="font-size:12px;">搜尋最新傷病情報</div></div>
+        <div style="margin-top:12px;"><a href="teams.html" style="font-size:12px;color:var(--red);text-decoration:none;letter-spacing:1px;">查看完整傷病報告 →</a></div>
+      </div>
+
+      <!-- Back link -->
+      <a href="index.html" style="display:block;text-align:center;padding:14px;background:var(--surface2);border:1px solid var(--border-sub);color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:2px;transition:all 0.2s;">← 返回今日賽程</a>
+
+    </div>
+  </div>
+</div>
+
+<footer id="main-footer"></footer>
+<script src="app.js"></script>
+<script>
+const MATCH_DATA = {
+  'bra-mex': { home:'🇧🇷 巴西', away:'🇲🇽 墨西哥', flagH:'🇧🇷', flagA:'🇲🇽', nameH:'巴西', nameA:'墨西哥', rankH:'FIFA #1', rankA:'FIFA #12', time:'06/18 19:00', group:'A 組 · 世界盃小組賽', pick:'小球 2.5', risk:'low', riskLabel:'低' },
+  'ger-sco': { home:'🇩🇪 德國', away:'🏴󠁧󠁢󠁳󠁣󠁴󠁿 蘇格蘭', flagH:'🇩🇪', flagA:'🏴󠁧󠁢󠁳󠁣󠁴󠁿', nameH:'德國', nameA:'蘇格蘭', rankH:'FIFA #4', rankA:'FIFA #30', time:'06/18 22:00', group:'B 組 · 世界盃小組賽', pick:'德國 -1', risk:'mid', riskLabel:'中' },
+  'arg-irq': { home:'🇦🇷 阿根廷', away:'🇮🇶 伊拉克', flagH:'🇦🇷', flagA:'🇮🇶', nameH:'阿根廷', nameA:'伊拉克', rankH:'FIFA #2', rankA:'FIFA #63', time:'06/19 03:00', group:'C 組 · 世界盃小組賽', pick:'阿根廷 獨贏', risk:'low', riskLabel:'低' },
+  'eng-sen': { home:'🏴󠁧󠁢󠁥󠁮󠁧󠁿 英格蘭', away:'🇸🇳 塞內加爾', flagH:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', flagA:'🇸🇳', nameH:'英格蘭', nameA:'塞內加爾', rankH:'FIFA #5', rankA:'FIFA #20', time:'06/18 22:00', group:'D 組 · 世界盃小組賽', pick:'平局', risk:'mid', riskLabel:'中' },
+  'fra-aus': { home:'🇫🇷 法國', away:'🇦🇺 澳洲', flagH:'🇫🇷', flagA:'🇦🇺', nameH:'法國', nameA:'澳洲', rankH:'FIFA #3', rankA:'FIFA #24', time:'06/18 19:00', group:'E 組 · 世界盃小組賽', pick:'法國 勝', risk:'low', riskLabel:'低' },
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id') || 'bra-mex';
+  const m = MATCH_DATA[id] || MATCH_DATA['bra-mex'];
+
+  document.title = `${m.nameH} vs ${m.nameA} | 紅花實驗室`;
+  document.getElementById('match-meta').textContent = `${m.group} · ${m.time}`;
+  document.getElementById('flag-home').textContent = m.flagH;
+  document.getElementById('flag-away').textContent = m.flagA;
+  document.getElementById('name-home').textContent = m.nameH;
+  document.getElementById('name-away').textContent = m.nameA;
+  document.getElementById('rank-home').textContent = m.rankH;
+  document.getElementById('rank-away').textContent = m.rankA;
+  document.getElementById('match-time').textContent = m.time;
+  document.getElementById('main-pick').textContent = m.pick;
+  const rb = document.getElementById('risk-badge');
+  rb.textContent = m.riskLabel;
+  rb.className = `risk ${m.risk}`;
+
+  const query = `${m.nameH} vs ${m.nameA} 2026 FIFA 世界盃`;
+  const sys = '你是世界盃頂級賭球分析師，繁體中文，精準有力，格式清晰。';
+
+  renderAI('ai-full', sys,
+    `搜尋最新資訊，為 ${query} 提供完整分析：
+1. 雙隊近況（各2句）
+2. 關鍵數據對比（進攻/防守/xG）
+3. 戰術克制分析
+4. 盤口解讀
+5. 最值得押的玩法理由
+每段清楚標題。`);
+
+  renderAI('ai-verdict', sys,
+    `${query}，輸出 AI 最終結論，固定格式：
+主推：[玩法]
+副推：[玩法]
+波膽：[比分]
+信心：[★ 數量]
+風險：[低/中/高]
+核心理由：
+1. [理由]
+2. [理由]
+3. [理由]
+建議本金：[X%]`);
+
+  renderAI('ai-injury-quick', sys,
+    `搜尋 ${query} 最新傷病情報，列出主客隊各1-2位關鍵球員狀態，格式：球員名 | 狀態 | 影響`);
+});
+</script>
+</body>
+</html>

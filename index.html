@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>紅花實驗室 | 世界盃 AI 賽事分析</title>
+  <meta name="description" content="AI 賽事模型 + 盤口解析 + 傷病情報 + 資金策略，2026 FIFA 世界盃最強分析平台">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="main-header"></header>
+
+<!-- HERO -->
+<section style="position:relative;background:var(--surface);border-bottom:1px solid var(--border);padding:56px 32px 48px;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -5%,rgba(232,0,26,0.16) 0%,transparent 65%),repeating-linear-gradient(90deg,rgba(255,255,255,0.015) 0px,rgba(255,255,255,0.015) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(0deg,rgba(255,255,255,0.015) 0px,rgba(255,255,255,0.015) 1px,transparent 1px,transparent 60px);pointer-events:none;"></div>
+
+  <div style="position:relative;z-index:1;max-width:1200px;margin:0 auto;">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(232,0,26,0.12);border:1px solid rgba(232,0,26,0.4);color:var(--red);font-size:11px;letter-spacing:2px;padding:5px 14px;margin-bottom:20px;">
+      <span style="width:6px;height:6px;background:var(--red);border-radius:50%;display:inline-block;animation:pulse 1.5s infinite;"></span>
+      LIVE · 2026 FIFA WORLD CUP · AI 預測引擎
+    </div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,9vw,90px);line-height:0.88;letter-spacing:4px;color:#fff;margin-bottom:10px;">
+      WORLD<br>CUP <span style="color:var(--red);">2026</span>
+    </div>
+    <div style="font-size:13px;color:var(--muted);letter-spacing:2px;margin-bottom:36px;">
+      AI 賽事模型 · 盤口解析 · 傷病情報 · 資金策略
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div style="display:flex;gap:4px;align-items:flex-end;margin-bottom:36px;">
+      <div style="text-align:center;"><span id="cd-d" style="font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:1;color:#fff;background:var(--surface2);border:1px solid var(--border);width:76px;display:block;text-align:center;padding:8px 0;">00</span><span style="font-size:10px;color:var(--muted);letter-spacing:2px;display:block;margin-top:4px;">DAYS</span></div>
+      <span style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--red);padding:0 4px;margin-bottom:20px;">:</span>
+      <div style="text-align:center;"><span id="cd-h" style="font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:1;color:#fff;background:var(--surface2);border:1px solid var(--border);width:76px;display:block;text-align:center;padding:8px 0;">00</span><span style="font-size:10px;color:var(--muted);letter-spacing:2px;display:block;margin-top:4px;">HRS</span></div>
+      <span style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--red);padding:0 4px;margin-bottom:20px;">:</span>
+      <div style="text-align:center;"><span id="cd-m" style="font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:1;color:#fff;background:var(--surface2);border:1px solid var(--border);width:76px;display:block;text-align:center;padding:8px 0;">00</span><span style="font-size:10px;color:var(--muted);letter-spacing:2px;display:block;margin-top:4px;">MIN</span></div>
+      <span style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--red);padding:0 4px;margin-bottom:20px;">:</span>
+      <div style="text-align:center;"><span id="cd-s" style="font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:1;color:#fff;background:var(--surface2);border:1px solid var(--border);width:76px;display:block;text-align:center;padding:8px 0;">00</span><span style="font-size:10px;color:var(--muted);letter-spacing:2px;display:block;margin-top:4px;">SEC</span></div>
+    </div>
+
+    <!-- QUICK NAV -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="predict.html" style="background:var(--red);color:#fff;text-decoration:none;font-size:13px;letter-spacing:2px;padding:10px 24px;font-weight:500;transition:opacity 0.2s;">AI 下注推薦 →</a>
+      <a href="odds.html" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);text-decoration:none;font-size:13px;letter-spacing:2px;padding:10px 24px;transition:border-color 0.2s;">盤口分析</a>
+      <a href="teams.html" style="background:var(--surface2);border:1px solid var(--border-sub);color:var(--text);text-decoration:none;font-size:13px;letter-spacing:2px;padding:10px 24px;transition:border-color 0.2s;">球隊狀態</a>
+      <a href="bankroll.html" style="background:var(--surface2);border:1px solid var(--border-sub);color:var(--text);text-decoration:none;font-size:13px;letter-spacing:2px;padding:10px 24px;transition:border-color 0.2s;">資金管理</a>
+    </div>
+  </div>
+</section>
+
+<style>
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+</style>
+
+<!-- MAIN CONTENT -->
+<div class="page-wrap">
+  <div class="two-col">
+
+    <!-- LEFT: TODAY'S MATCHES + NEWS -->
+    <div>
+
+      <!-- AI 今日摘要 -->
+      <div class="sec-head mb16"><h2>今日 AI 摘要</h2><div class="sec-line"></div><div class="sec-badge">LIVE</div></div>
+      <div class="ai-box mb32">
+        <div class="ai-box-title">WORLD CUP DAILY BRIEF</div>
+        <div id="ai-brief"><div class="ai-loading">正在抓取今日賽事動態與分析</div></div>
+      </div>
+
+      <!-- 今日賽事 -->
+      <div class="sec-head mb16"><h2>今日賽程</h2><div class="sec-line"></div><div class="sec-badge" id="match-date">載入中</div></div>
+      <div id="matches-list">
+        <!-- Static fallback matches -->
+        <a href="match.html?id=bra-mex" class="match-card">
+          <div class="team-side"><span class="team-flag">🇧🇷</span><div><div class="team-name">巴西</div><div class="team-rank">FIFA #1</div></div></div>
+          <div class="vs-block"><div class="vs-time">19:00</div><div class="vs-date">06/18</div><div class="vs-group">A 組</div></div>
+          <div class="team-side right"><span class="team-flag">🇲🇽</span><div><div class="team-name">墨西哥</div><div class="team-rank">FIFA #12</div></div></div>
+          <div class="pick-block"><div class="pick-label">AI PICK</div><div class="pick-val win">小球 2.5</div><div class="pick-bars"><div class="pb-w" style="width:64%"></div><div class="pb-d" style="width:20%"></div><div class="pb-l" style="width:16%"></div></div></div>
+        </a>
+        <a href="match.html?id=ger-sco" class="match-card">
+          <div class="team-side"><span class="team-flag">🇩🇪</span><div><div class="team-name">德國</div><div class="team-rank">FIFA #4</div></div></div>
+          <div class="vs-block"><div class="vs-time">22:00</div><div class="vs-date">06/18</div><div class="vs-group">B 組</div></div>
+          <div class="team-side right"><span class="team-flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span><div><div class="team-name">蘇格蘭</div><div class="team-rank">FIFA #30</div></div></div>
+          <div class="pick-block"><div class="pick-label">AI PICK</div><div class="pick-val win">德國 -1</div><div class="pick-bars"><div class="pb-w" style="width:71%"></div><div class="pb-d" style="width:16%"></div><div class="pb-l" style="width:13%"></div></div></div>
+        </a>
+        <a href="match.html?id=arg-irq" class="match-card">
+          <div class="team-side"><span class="team-flag">🇦🇷</span><div><div class="team-name">阿根廷</div><div class="team-rank">FIFA #2</div></div></div>
+          <div class="vs-block"><div class="vs-time">03:00</div><div class="vs-date">06/19</div><div class="vs-group">C 組</div></div>
+          <div class="team-side right"><span class="team-flag">🇮🇶</span><div><div class="team-name">伊拉克</div><div class="team-rank">FIFA #63</div></div></div>
+          <div class="pick-block"><div class="pick-label">AI PICK</div><div class="pick-val win">阿根廷 獨贏</div><div class="pick-bars"><div class="pb-w" style="width:82%"></div><div class="pb-d" style="width:11%"></div><div class="pb-l" style="width:7%"></div></div></div>
+        </a>
+        <a href="match.html?id=eng-sen" class="match-card">
+          <div class="team-side"><span class="team-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><div><div class="team-name">英格蘭</div><div class="team-rank">FIFA #5</div></div></div>
+          <div class="vs-block"><div class="vs-time">22:00</div><div class="vs-date">06/18</div><div class="vs-group">D 組</div></div>
+          <div class="team-side right"><span class="team-flag">🇸🇳</span><div><div class="team-name">塞內加爾</div><div class="team-rank">FIFA #20</div></div></div>
+          <div class="pick-block"><div class="pick-label">AI PICK</div><div class="pick-val draw">平局</div><div class="pick-bars"><div class="pb-w" style="width:42%"></div><div class="pb-d" style="width:29%"></div><div class="pb-l" style="width:29%"></div></div></div>
+        </a>
+        <a href="match.html?id=fra-aus" class="match-card">
+          <div class="team-side"><span class="team-flag">🇫🇷</span><div><div class="team-name">法國</div><div class="team-rank">FIFA #3</div></div></div>
+          <div class="vs-block"><div class="vs-time">19:00</div><div class="vs-date">06/18</div><div class="vs-group">E 組</div></div>
+          <div class="team-side right"><span class="team-flag">🇦🇺</span><div><div class="team-name">澳洲</div><div class="team-rank">FIFA #24</div></div></div>
+          <div class="pick-block"><div class="pick-label">AI PICK</div><div class="pick-val win">法國 勝</div><div class="pick-bars"><div class="pb-w" style="width:67%"></div><div class="pb-d" style="width:19%"></div><div class="pb-l" style="width:14%"></div></div></div>
+        </a>
+      </div>
+
+      <!-- 最新新聞 -->
+      <div class="sec-head mb16" style="margin-top:32px;"><h2>最新動態</h2><div class="sec-line"></div><div class="sec-badge">LIVE NEWS</div></div>
+      <div id="news-list"><div class="ai-loading" style="color:var(--muted);font-size:13px;padding:16px 0;">正在抓取最新世界盃消息</div></div>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div>
+
+      <!-- 爆冷機率 -->
+      <div class="sec-head mb16"><h2>爆冷雷達</h2><div class="sec-line"></div></div>
+      <div class="card mb24">
+        <div id="upset-list"><div class="ai-loading" style="font-size:12px;">分析中</div></div>
+      </div>
+
+      <!-- 奪冠熱門 -->
+      <div class="sec-head mb16"><h2>奪冠熱門</h2><div class="sec-line"></div></div>
+      <div class="card mb24">
+        <div id="champ-list">
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-sub);">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold);min-width:28px;">01</span>
+            <span style="font-size:24px;">🇧🇷</span>
+            <div style="flex:1"><div style="font-size:14px;font-weight:500;">巴西</div></div>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--red);">21%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-sub);">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--muted);min-width:28px;">02</span>
+            <span style="font-size:24px;">🇫🇷</span>
+            <div style="flex:1"><div style="font-size:14px;font-weight:500;">法國</div></div>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--red);">16%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-sub);">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--muted);min-width:28px;">03</span>
+            <span style="font-size:24px;">🇦🇷</span>
+            <div style="flex:1"><div style="font-size:14px;font-weight:500;">阿根廷</div></div>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--red);">14%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-sub);">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--muted);min-width:28px;">04</span>
+            <span style="font-size:24px;">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+            <div style="flex:1"><div style="font-size:14px;font-weight:500;">英格蘭</div></div>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--red);">11%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--muted);min-width:28px;">05</span>
+            <span style="font-size:24px;">🇵🇹</span>
+            <div style="flex:1"><div style="font-size:14px;font-weight:500;">葡萄牙</div></div>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--red);">9%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 市場情緒 -->
+      <div class="sec-head mb16"><h2>市場情緒</h2><div class="sec-line"></div></div>
+      <div class="card mb24">
+        <div id="sentiment-box"><div class="ai-loading" style="font-size:12px;">讀取盤口動向</div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer id="main-footer"></footer>
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  // Set today date badge
+  const now = new Date();
+  document.getElementById('match-date').textContent =
+    `${now.getMonth()+1}/${now.getDate()} UTC+8`;
+
+  // AI Brief
+  renderAI('ai-brief',
+    '你是紅花實驗室的世界盃 AI 分析師，用繁體中文回答，簡潔有力，每段不超過3句。請搜尋最新資訊。',
+    `今天是 ${now.toLocaleDateString('zh-TW')}，請搜尋 2026 FIFA 世界盃最新消息，包含：1. 今日最值得關注的比賽 2. 重要傷病或停賽消息 3. 盤口異動或市場訊號。用分點列出，每點一句。`
+  );
+
+  // News
+  renderNewsSection();
+
+  // Upset radar
+  renderAI('upset-list',
+    '你是賭球分析師，用繁體中文，格式精簡。每場比賽用1-2行。',
+    '列出今日世界盃賽事中爆冷風險最高的3場，格式：🔴場次 | 冷門機率 XX% | 一句理由'
+  );
+
+  // Market sentiment
+  renderAI('sentiment-box',
+    '你是盤口分析師，繁體中文，格式精簡。',
+    '根據目前 2026 世界盃最新盤口，說明今日市場整體情緒：資金偏向強隊還是冷門？有無明顯誘盤跡象？3-4句話。'
+  );
+});
+
+async function renderNewsSection() {
+  const box = document.getElementById('news-list');
+  box.innerHTML = '<div class="ai-loading" style="color:var(--muted);font-size:13px;">正在抓取...</div>';
+  try {
+    const sys = '你是新聞整理員，繁體中文，格式固定輸出純 JSON 陣列，不要加其他文字或 markdown。';
+    const user = `搜尋今日 2026 FIFA 世界盃最新新聞，輸出 JSON 陣列，每筆格式：{"title":"標題","time":"時間","tag":"標籤"}，共5筆。`;
+    const raw = await askClaude(sys, user, true);
+    let items;
+    try {
+      const clean = raw.replace(/```json|```/g,'').trim();
+      items = JSON.parse(clean);
+    } catch {
+      items = null;
+    }
+    if (items && Array.isArray(items)) {
+      box.innerHTML = items.map(n => `
+        <div class="news-card" style="display:flex;align-items:flex-start;gap:12px;background:var(--surface);border:1px solid var(--border-sub);padding:14px 16px;margin-bottom:8px;">
+          <div style="width:6px;height:6px;background:var(--red);border-radius:50%;margin-top:6px;flex-shrink:0;"></div>
+          <div>
+            <div class="news-title">${n.title}</div>
+            <div class="news-meta">${n.time || ''} ${n.tag ? `· ${n.tag}` : ''}</div>
+          </div>
+        </div>
+      `).join('');
+    } else {
+      box.innerHTML = `<div style="font-size:13px;line-height:2;color:#ccc;">${formatAIText(raw)}</div>`;
+    }
+  } catch(e) {
+    box.innerHTML = '<div style="color:var(--muted);font-size:12px;">新聞暫時無法取得</div>';
+  }
+}
+</script>
+</body>
+</html>

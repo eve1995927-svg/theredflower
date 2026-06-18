@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 推薦下注單 | 紅花實驗室</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="main-header"></header>
+
+<!-- PAGE HERO -->
+<section style="background:var(--surface);border-bottom:1px solid var(--border);padding:32px 32px 28px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="font-size:11px;color:var(--red);letter-spacing:3px;margin-bottom:8px;">AI BETTING PICKS</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:4px;color:#fff;">推薦下注單</div>
+    <div style="font-size:13px;color:var(--muted);letter-spacing:1px;margin-top:6px;">AI 模型綜合 23 維數據 · 盤口變化 · 傷病情報 · 產出每場最優玩法</div>
+  </div>
+</section>
+
+<div class="page-wrap">
+
+  <!-- FILTER BAR -->
+  <div style="display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;">
+    <button class="filter-btn active" onclick="filterPicks('all')">全部</button>
+    <button class="filter-btn" onclick="filterPicks('low')">低風險</button>
+    <button class="filter-btn" onclick="filterPicks('mid')">中風險</button>
+    <button class="filter-btn" onclick="filterPicks('high')">高風險</button>
+    <button class="filter-btn" onclick="filterPicks('star5')">★★★★★</button>
+    <button style="margin-left:auto;background:var(--red);border:none;color:#fff;font-size:12px;letter-spacing:1px;padding:8px 18px;cursor:pointer;" onclick="refreshAllPicks()">⟳ 重新生成</button>
+  </div>
+
+  <style>
+    .filter-btn {
+      background:var(--surface);border:1px solid var(--border-sub);color:var(--muted);
+      font-size:12px;letter-spacing:1px;padding:7px 16px;cursor:pointer;
+      font-family:'Noto Sans TC',sans-serif;transition:all 0.2s;
+    }
+    .filter-btn.active,.filter-btn:hover { border-color:var(--border);color:#fff; }
+    .filter-btn.active { border-color:var(--red);color:var(--red); }
+  </style>
+
+  <!-- PICK CARDS -->
+  <div id="picks-container">
+
+    <!-- Pick Card Template (static initial) -->
+    <div class="pick-card" data-risk="low" data-stars="4">
+      <div style="background:var(--surface);border:1px solid var(--border-sub);margin-bottom:14px;overflow:hidden;">
+        <!-- Match Header -->
+        <div style="background:var(--surface2);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-sub);">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <span style="font-size:22px;">🇧🇷</span>
+            <div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:#fff;">巴西 <span style="color:var(--muted);">VS</span> 墨西哥 🇲🇽</div>
+              <div style="font-size:11px;color:var(--muted);letter-spacing:1px;">06/18 19:00 · A組 · 世界盃小組賽</div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="stars" id="stars-bra">★★★★☆</div>
+            <span class="risk low">低風險</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+          <!-- Main Picks -->
+          <div style="padding:20px;border-right:1px solid var(--border-sub);">
+            <div style="font-size:10px;color:var(--red);letter-spacing:2px;margin-bottom:14px;">主推玩法</div>
+            <div style="margin-bottom:12px;">
+              <div style="font-size:10px;color:var(--muted);letter-spacing:1px;">主推</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--red);letter-spacing:2px;">小球 2.5</div>
+            </div>
+            <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+              <div><div style="font-size:10px;color:var(--muted);">讓分</div><div style="font-size:14px;font-weight:500;color:#fff;">巴西 -0.5</div></div>
+              <div><div style="font-size:10px;color:var(--muted);">獨贏</div><div style="font-size:14px;font-weight:500;color:var(--green);">巴西</div></div>
+              <div><div style="font-size:10px;color:var(--muted);">波膽</div><div style="font-size:14px;font-weight:500;color:#ccc;">1:0</div></div>
+            </div>
+            <div style="border-top:1px solid var(--border-sub);padding-top:12px;">
+              <div style="font-size:10px;color:var(--muted);margin-bottom:4px;">建議下注比例</div>
+              <div style="display:flex;gap:8px;">
+                <span style="font-size:11px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);color:var(--green);padding:3px 8px;letter-spacing:1px;">保守 1%</span>
+                <span style="font-size:11px;background:rgba(232,0,26,0.1);border:1px solid rgba(232,0,26,0.25);color:var(--red);padding:3px 8px;letter-spacing:1px;">標準 3%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Analysis -->
+          <div style="padding:20px;">
+            <div style="font-size:10px;color:var(--red);letter-spacing:2px;margin-bottom:12px;">AI 核心分析</div>
+            <div id="ai-bra-mex" style="font-size:12px;line-height:1.8;color:#bbb;">
+              <div class="ai-loading">AI 分析中</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Odds Movement -->
+        <div style="background:var(--surface2);border-top:1px solid var(--border-sub);padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+          <div style="font-size:10px;color:var(--muted);letter-spacing:1px;">盤口動向</div>
+          <div style="font-size:12px;color:#ccc;">讓球 <span style="color:var(--amber);">主 -0.5 → -1</span> <span style="font-size:10px;color:var(--green);">↑ 資金偏主隊</span></div>
+          <div style="font-size:12px;color:#ccc;">大小 <span style="color:var(--amber);">2.75 → 2.5</span> <span style="font-size:10px;color:var(--red);">↓ 看小趨勢明顯</span></div>
+          <a href="odds.html" style="margin-left:auto;font-size:11px;color:var(--red);text-decoration:none;letter-spacing:1px;">詳細盤口 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pick-card" data-risk="mid" data-stars="3">
+      <div style="background:var(--surface);border:1px solid var(--border-sub);margin-bottom:14px;overflow:hidden;">
+        <div style="background:var(--surface2);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-sub);">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <span style="font-size:22px;">🇩🇪</span>
+            <div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:#fff;">德國 <span style="color:var(--muted);">VS</span> 蘇格蘭 🏴󠁧󠁢󠁳󠁣󠁴󠁿</div>
+              <div style="font-size:11px;color:var(--muted);letter-spacing:1px;">06/18 22:00 · B組 · 世界盃小組賽</div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="stars">★★★☆☆</div>
+            <span class="risk mid">中風險</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+          <div style="padding:20px;border-right:1px solid var(--border-sub);">
+            <div style="font-size:10px;color:var(--red);letter-spacing:2px;margin-bottom:14px;">主推玩法</div>
+            <div style="margin-bottom:12px;">
+              <div style="font-size:10px;color:var(--muted);">主推</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--red);letter-spacing:2px;">德國 -1</div>
+            </div>
+            <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+              <div><div style="font-size:10px;color:var(--muted);">大小</div><div style="font-size:14px;font-weight:500;color:#fff;">大 2.5</div></div>
+              <div><div style="font-size:10px;color:var(--muted);">波膽</div><div style="font-size:14px;font-weight:500;color:#ccc;">2:0</div></div>
+            </div>
+            <div style="border-top:1px solid var(--border-sub);padding-top:12px;">
+              <div style="font-size:10px;color:var(--muted);margin-bottom:4px;">建議下注比例</div>
+              <div style="display:flex;gap:8px;">
+                <span style="font-size:11px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);color:var(--green);padding:3px 8px;letter-spacing:1px;">保守 1%</span>
+                <span style="font-size:11px;background:rgba(232,0,26,0.1);border:1px solid rgba(232,0,26,0.25);color:var(--red);padding:3px 8px;letter-spacing:1px;">標準 2%</span>
+              </div>
+            </div>
+          </div>
+          <div style="padding:20px;">
+            <div style="font-size:10px;color:var(--red);letter-spacing:2px;margin-bottom:12px;">AI 核心分析</div>
+            <div id="ai-ger-sco"><div class="ai-loading">AI 分析中</div></div>
+          </div>
+        </div>
+        <div style="background:var(--surface2);border-top:1px solid var(--border-sub);padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+          <div style="font-size:10px;color:var(--muted);letter-spacing:1px;">盤口動向</div>
+          <div style="font-size:12px;color:#ccc;">讓球 <span style="color:var(--amber);">主 -1 穩定</span></div>
+          <div style="font-size:12px;color:#ccc;">大小 <span style="color:var(--green);">2.5 → 2.75 ↑</span> <span style="font-size:10px;color:var(--green);">進球預期升</span></div>
+          <a href="odds.html" style="margin-left:auto;font-size:11px;color:var(--red);text-decoration:none;letter-spacing:1px;">詳細盤口 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pick-card" data-risk="low" data-stars="5">
+      <div style="background:var(--surface);border:1px solid var(--border-sub);margin-bottom:14px;overflow:hidden;">
+        <div style="background:var(--surface2);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-sub);">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <span style="font-size:22px;">🇦🇷</span>
+            <div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:#fff;">阿根廷 <span style="color:var(--muted);">VS</span> 伊拉克 🇮🇶</div>
+              <div style="font-size:11px;color:var(--muted);letter-spacing:1px;">06/19 03:00 · C組 · 世界盃小組賽</div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="stars">★★★★★</div>
+            <span class="risk low">低風險</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+          <div style="padding:20px;border-right:1px solid var(--border-sub);">
+            <div style="font-size:10px;color:var(--red);letter-spacing:2px;margin-bottom:14px;">主推玩法</div>
+            <div style="margin-bottom:12px;">
+              <div style="font-size:10px;color:var(--muted);">主推</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--red);letter-spacing:2px;">阿根廷 獨贏</div>
+            </div>
+            <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+              <div><div style="font-size:10px;color:var(--muted);">讓球</div><div style="font-size:14px;font-weight:500;color:#fff;">阿 -1.5</div></div>
+              <div><div style="font-size:10px;color:var(--muted);">大小</div><div style="font-size:14px;font-weight:500;color:#fff;">大 2.5</div></div>
+              <div><div style="font-size:10px;color:var(--muted);">波膽</div><div style="font-size:14px;font-weight:500;color:#ccc;">2:0</div></div>
+            </div>
+            <div style="border-top:1px solid var(--border-sub);padding-top:12px;">
+              <div style="font-size:10px;color:var(--muted);margin-bottom:4px;">建議下注比例</div>
+              <div style="display:flex;gap:8px;">
+                <span style="font-size:11px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);color:var(--green);padding:3px 8px;letter-spacing:1px;">保守 2%</span>
+                <span style="font-size:11px;background:rgba(232,0,26,0.1);border:1px solid rgba(232,0,26,0.25);color:var(--red);padding:3px 8px;letter-spacing:1px;">標準 5%</span>
+              </div>
+            </div>
+          </div>
+          <div style="padding:20px;">
+            <div style="font-size:10px;color:var(--red);letter-spacing:2px;margin-bottom:12px;">AI 核心分析</div>
+            <div id="ai-arg-irq"><div class="ai-loading">AI 分析中</div></div>
+          </div>
+        </div>
+        <div style="background:var(--surface2);border-top:1px solid var(--border-sub);padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+          <div style="font-size:10px;color:var(--muted);letter-spacing:1px;">盤口動向</div>
+          <div style="font-size:12px;color:#ccc;">讓球 <span style="color:var(--amber);">阿根廷 -1.5 穩定</span></div>
+          <div style="font-size:12px;color:#ccc;">獨贏賠率 <span style="color:var(--red);">1.15 → 1.10 ↓</span> <span style="font-size:10px;color:var(--green);">市場高度信任阿根廷</span></div>
+          <a href="odds.html" style="margin-left:auto;font-size:11px;color:var(--red);text-decoration:none;letter-spacing:1px;">詳細盤口 →</a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /picks-container -->
+
+  <!-- AI FULL SUMMARY -->
+  <div style="margin-top:32px;">
+    <div class="sec-head mb16"><h2>今日 AI 總結</h2><div class="sec-line"></div><div class="sec-badge">FULL ANALYSIS</div></div>
+    <div class="ai-box">
+      <div class="ai-box-title">DAILY BETTING SUMMARY</div>
+      <div id="ai-daily-summary"><div class="ai-loading">生成今日綜合推薦</div></div>
+    </div>
+  </div>
+
+</div>
+
+<footer id="main-footer"></footer>
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const sys = '你是世界盃賭球分析師，繁體中文，精簡有力，每個分析不超過4句。';
+
+  renderAI('ai-bra-mex', sys,
+    '2026世界盃 巴西 vs 墨西哥，分析：1)近5場狀態 2)是否適合小球 3)傷兵情況。列點，每點一句。');
+
+  renderAI('ai-ger-sco', sys,
+    '2026世界盃 德國 vs 蘇格蘭，分析：1)德國主場優勢 2)讓1球安全嗎 3)進球預期。列點，每點一句。');
+
+  renderAI('ai-arg-irq', sys,
+    '2026世界盃 阿根廷 vs 伊拉克，分析：1)實力差距 2)梅西出場狀況 3)獨贏安全嗎。列點，每點一句。');
+
+  renderAI('ai-daily-summary',
+    '你是賭球策略師，繁體中文，格式請用固定輸出格式。',
+    `今日 2026 世界盃推薦，請搜尋最新資訊，然後輸出今日3場最值得下注的比賽，格式：
+比賽名 | 主推 | 信心 ★ | 風險 | 建議本金%
+核心理由（2-3句）
+---`
+  );
+});
+
+function filterPicks(type) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.pick-card').forEach(card => {
+    if (type === 'all') { card.style.display = ''; return; }
+    const risk = card.dataset.risk;
+    const stars = parseInt(card.dataset.stars);
+    if (type === 'star5') { card.style.display = stars === 5 ? '' : 'none'; }
+    else { card.style.display = risk === type ? '' : 'none'; }
+  });
+}
+
+function refreshAllPicks() {
+  ['ai-bra-mex','ai-ger-sco','ai-arg-irq','ai-daily-summary'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '<div class="ai-loading">重新分析中</div>';
+  });
+  document.dispatchEvent(new Event('DOMContentLoaded'));
+}
+</script>
+</body>
+</html>

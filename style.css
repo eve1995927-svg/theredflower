@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #E8001A;
+  --red-dim: #9B0011;
+  --dark: #0A0A0A;
+  --surface: #111111;
+  --surface2: #1A1A1A;
+  --surface3: #222222;
+  --border: rgba(232,0,26,0.25);
+  --border-sub: rgba(255,255,255,0.06);
+  --text: #F0F0F0;
+  --muted: #888;
+  --gold: #C9A84C;
+  --green: #22c55e;
+  --amber: #f59e0b;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Noto Sans TC', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+header {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(10,10,10,0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  height: 60px; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(232,0,26,0.07) 0%, transparent 50%);
+  pointer-events: none;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; z-index: 1; }
+.logo-hex {
+  width: 34px; height: 34px;
+  background: var(--red);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex; align-items: center; justify-content: center; font-size: 15px;
+}
+.logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 4px; color: #fff; }
+.logo-text span { color: var(--red); }
+
+nav { display: flex; gap: 0; z-index: 1; }
+nav a {
+  color: var(--muted); text-decoration: none; font-size: 12px;
+  padding: 6px 14px; letter-spacing: 1px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+nav a:hover { color: #fff; }
+nav a.active { color: var(--red); border-bottom-color: var(--red); }
+
+/* ── LAYOUT ── */
+.page-wrap { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+.two-col { display: grid; grid-template-columns: 1fr 340px; gap: 24px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ── SECTION HEAD ── */
+.sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.sec-head h2 { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 3px; color: #fff; white-space: nowrap; }
+.sec-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+.sec-badge {
+  background: rgba(232,0,26,0.12); border: 1px solid rgba(232,0,26,0.35);
+  color: var(--red); font-size: 10px; letter-spacing: 2px; padding: 3px 10px; white-space: nowrap;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface); border: 1px solid var(--border-sub);
+  padding: 20px; margin-bottom: 12px;
+}
+.card-sm { padding: 14px 16px; }
+
+/* ── MATCH CARD ── */
+.match-card {
+  background: var(--surface); border: 1px solid var(--border-sub);
+  padding: 16px 20px; margin-bottom: 10px;
+  display: grid; grid-template-columns: 1fr auto 1fr auto;
+  align-items: center; gap: 12px;
+  position: relative; overflow: hidden; cursor: pointer;
+  transition: border-color 0.2s;
+  text-decoration: none; color: inherit;
+}
+.match-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--red); opacity: 0; transition: opacity 0.2s;
+}
+.match-card:hover { border-color: var(--border); }
+.match-card:hover::before { opacity: 1; }
+
+.team-side { display: flex; align-items: center; gap: 10px; }
+.team-side.right { flex-direction: row-reverse; text-align: right; }
+.team-flag { font-size: 26px; line-height: 1; }
+.team-name { font-weight: 500; font-size: 14px; color: #fff; }
+.team-rank { font-size: 11px; color: var(--muted); }
+
+.vs-block { text-align: center; min-width: 76px; }
+.vs-time { font-family: 'Bebas Neue', sans-serif; font-size: 17px; color: var(--muted); letter-spacing: 1px; }
+.vs-date { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+.vs-group { font-size: 10px; color: var(--red); letter-spacing: 2px; margin-top: 3px; }
+
+.pick-block { text-align: right; min-width: 100px; }
+.pick-label { font-size: 10px; color: var(--muted); letter-spacing: 1px; margin-bottom: 3px; }
+.pick-val { font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 1px; }
+.pick-val.win { color: var(--green); }
+.pick-val.draw { color: var(--gold); }
+.pick-val.lose { color: var(--red); }
+.pick-bars { display: flex; height: 3px; margin-top: 5px; overflow: hidden; }
+.pb-w { background: var(--green); }
+.pb-d { background: var(--gold); }
+.pb-l { background: var(--red-dim); }
+
+/* ── STARS ── */
+.stars { color: var(--gold); font-size: 14px; letter-spacing: 1px; }
+.stars .off { color: #333; }
+
+/* ── RISK BADGE ── */
+.risk {
+  display: inline-block; font-size: 10px; letter-spacing: 2px;
+  padding: 2px 8px; font-weight: 500;
+}
+.risk.low { background: rgba(34,197,94,0.12); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+.risk.mid { background: rgba(245,158,11,0.12); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+.risk.high { background: rgba(232,0,26,0.12); color: var(--red); border: 1px solid rgba(232,0,26,0.3); }
+
+/* ── AI ANALYSIS BOX ── */
+.ai-box {
+  background: var(--surface2); border: 1px solid var(--border);
+  padding: 20px; margin-bottom: 16px; position: relative; overflow: hidden;
+}
+.ai-box::after {
+  content: 'AI'; position: absolute; right: 12px; top: 8px;
+  font-family: 'Bebas Neue', sans-serif; font-size: 48px;
+  color: rgba(232,0,26,0.07); letter-spacing: 2px; pointer-events: none;
+}
+.ai-box-title { font-size: 11px; color: var(--red); letter-spacing: 2px; margin-bottom: 12px; }
+.ai-loading { color: var(--muted); font-size: 13px; letter-spacing: 1px; }
+.ai-loading::after { content: ''; animation: dots 1.5s infinite; }
+@keyframes dots {
+  0% { content: ''; } 33% { content: '.'; } 66% { content: '..'; } 100% { content: '...'; }
+}
+
+/* ── NEWS CARD ── */
+.news-card {
+  background: var(--surface); border: 1px solid var(--border-sub);
+  padding: 14px 16px; margin-bottom: 8px;
+  display: flex; gap: 12px; align-items: flex-start;
+  text-decoration: none; color: inherit; transition: border-color 0.2s;
+}
+.news-card:hover { border-color: var(--border); }
+.news-dot { width: 6px; height: 6px; background: var(--red); border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+.news-title { font-size: 13px; color: var(--text); line-height: 1.5; margin-bottom: 4px; }
+.news-meta { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+
+/* ── ODDS TABLE ── */
+.odds-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.odds-table th { color: var(--muted); font-weight: 400; font-size: 11px; letter-spacing: 1px; padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--border-sub); }
+.odds-table td { padding: 10px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.03); color: #ccc; }
+.odds-table tr:hover td { background: rgba(255,255,255,0.02); }
+.odds-up { color: var(--green); }
+.odds-down { color: var(--red); }
+.odds-highlight { color: #fff; font-weight: 500; }
+
+/* ── STAT BAR ── */
+.stat-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.stat-label-l, .stat-label-r { font-size: 12px; color: #ccc; min-width: 36px; }
+.stat-label-l { text-align: right; }
+.stat-bar-wrap { flex: 1; height: 6px; background: var(--surface3); overflow: hidden; display: flex; }
+.stat-bar-l { background: var(--red); height: 100%; transition: width 0.8s ease; }
+.stat-bar-r { background: #444; height: 100%; transition: width 0.8s ease; }
+
+/* ── METRIC CARD ── */
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 24px; }
+.metric-card { background: var(--surface); border: 1px solid var(--border-sub); padding: 16px; }
+.metric-title { font-size: 10px; color: var(--muted); letter-spacing: 2px; margin-bottom: 8px; }
+.metric-val { font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: #fff; letter-spacing: 1px; line-height: 1; }
+.metric-val small { font-size: 14px; color: var(--muted); }
+.metric-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.metric-bar { height: 3px; background: var(--surface3); margin-top: 12px; overflow: hidden; }
+.metric-fill { height: 100%; background: var(--red); }
+
+/* ── AI RESULT FORMAT ── */
+.ai-result { font-size: 13px; line-height: 1.9; color: var(--text); }
+.ai-result .label { color: var(--muted); font-size: 11px; letter-spacing: 1px; }
+.ai-result .val { color: #fff; font-weight: 500; }
+.ai-result .main-pick { color: var(--red); font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; }
+.ai-result .divider { border: none; border-top: 1px solid var(--border-sub); margin: 12px 0; }
+.ai-result ol { padding-left: 18px; color: #bbb; font-size: 12px; line-height: 2; }
+
+/* ── INJURY TABLE ── */
+.injury-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-sub); }
+.injury-name { flex: 1; font-size: 13px; font-weight: 500; }
+.injury-status { font-size: 10px; letter-spacing: 1px; padding: 2px 8px; }
+.injury-status.out { background: rgba(232,0,26,0.15); color: var(--red); border: 1px solid rgba(232,0,26,0.3); }
+.injury-status.doubt { background: rgba(245,158,11,0.12); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+.injury-status.ok { background: rgba(34,197,94,0.1); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+.injury-note { font-size: 11px; color: var(--muted); }
+
+/* ── FOOTER ── */
+footer { border-top: 1px solid var(--border-sub); padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 4px; color: var(--muted); }
+.footer-logo span { color: var(--red); }
+.footer-note { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+
+/* ── UTILS ── */
+.mb16 { margin-bottom: 16px; }
+.mb24 { margin-bottom: 24px; }
+.mb32 { margin-bottom: 32px; }
+.text-muted { color: var(--muted); }
+.text-red { color: var(--red); }
+.text-green { color: var(--green); }
+.text-gold { color: var(--gold); }
+.font-bb { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; }
+.fade-in { animation: fadeUp 0.5s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 640px) {
+  header { padding: 0 16px; }
+  nav a { padding: 6px 8px; font-size: 11px; }
+  .page-wrap { padding: 20px 14px; }
+  .match-card { grid-template-columns: 1fr auto 1fr; }
+  .pick-block { display: none; }
+  footer { padding: 16px; flex-direction: column; }
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>盤口變化分析 | 紅花實驗室</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="main-header"></header>
+
+<section style="background:var(--surface);border-bottom:1px solid var(--border);padding:32px 32px 28px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="font-size:11px;color:var(--red);letter-spacing:3px;margin-bottom:8px;">ODDS MOVEMENT</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:4px;color:#fff;">盤口變化分析</div>
+    <div style="font-size:13px;color:var(--muted);letter-spacing:1px;margin-top:6px;">初盤 → 即時盤 · 水位變化 · 誘盤識別 · 市場資金流向</div>
+  </div>
+</section>
+
+<div class="page-wrap">
+  <div class="two-col">
+    <div>
+
+      <!-- AI 盤口解讀 -->
+      <div class="sec-head mb16"><h2>AI 盤口解讀</h2><div class="sec-line"></div><div class="sec-badge">LIVE</div></div>
+      <div class="ai-box mb32">
+        <div class="ai-box-title">MARKET INTELLIGENCE</div>
+        <div id="ai-odds-brief"><div class="ai-loading">正在分析今日盤口變化</div></div>
+      </div>
+
+      <!-- 盤口表格 -->
+      <div class="sec-head mb16"><h2>讓球盤走勢</h2><div class="sec-line"></div></div>
+      <div style="background:var(--surface);border:1px solid var(--border-sub);margin-bottom:24px;overflow-x:auto;">
+        <table class="odds-table" style="min-width:600px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding-left:16px;">賽事</th>
+              <th>初盤</th>
+              <th>即時盤</th>
+              <th>變動</th>
+              <th>水位</th>
+              <th>AI 解讀</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:left;padding-left:16px;"><div style="font-weight:500;color:#fff;">🇧🇷 巴西 vs 墨西哥 🇲🇽</div><div style="font-size:10px;color:var(--muted);">06/18 19:00 · A組</div></td>
+              <td>主 -0.75</td>
+              <td class="odds-highlight">主 -1</td>
+              <td class="odds-up">↑ 加讓</td>
+              <td>1.88 / 1.92</td>
+              <td style="color:var(--green);font-size:11px;">資金偏主</td>
+            </tr>
+            <tr>
+              <td style="text-align:left;padding-left:16px;"><div style="font-weight:500;color:#fff;">🇩🇪 德國 vs 蘇格蘭 🏴󠁧󠁢󠁳󠁣󠁴󠁿</div><div style="font-size:10px;color:var(--muted);">06/18 22:00 · B組</div></td>
+              <td>主 -1</td>
+              <td class="odds-highlight">主 -1</td>
+              <td style="color:var(--muted);">→ 穩定</td>
+              <td>1.90 / 1.90</td>
+              <td style="color:var(--muted);font-size:11px;">市場中性</td>
+            </tr>
+            <tr>
+              <td style="text-align:left;padding-left:16px;"><div style="font-weight:500;color:#fff;">🇦🇷 阿根廷 vs 伊拉克 🇮🇶</div><div style="font-size:10px;color:var(--muted);">06/19 03:00 · C組</div></td>
+              <td>主 -1.5</td>
+              <td class="odds-highlight">主 -2</td>
+              <td class="odds-up">↑ 加讓</td>
+              <td>1.85 / 1.95</td>
+              <td style="color:var(--green);font-size:11px;">強資金主隊</td>
+            </tr>
+            <tr>
+              <td style="text-align:left;padding-left:16px;"><div style="font-weight:500;color:#fff;">🏴󠁧󠁢󠁥󠁮󠁧󠁿 英格蘭 vs 塞內加爾 🇸🇳</div><div style="font-size:10px;color:var(--muted);">06/18 22:00 · D組</div></td>
+              <td>主 -0.5</td>
+              <td class="odds-highlight">平手</td>
+              <td class="odds-down">↓ 減讓</td>
+              <td>1.95 / 1.85</td>
+              <td style="color:var(--amber);font-size:11px;">⚠ 疑似誘盤</td>
+            </tr>
+            <tr>
+              <td style="text-align:left;padding-left:16px;"><div style="font-weight:500;color:#fff;">🇫🇷 法國 vs 澳洲 🇦🇺</div><div style="font-size:10px;color:var(--muted);">06/18 19:00 · E組</div></td>
+              <td>主 -1</td>
+              <td class="odds-highlight">主 -1.25</td>
+              <td class="odds-up">↑ 加讓</td>
+              <td>1.87 / 1.93</td>
+              <td style="color:var(--green);font-size:11px;">資金偏主</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 大小球盤走勢 -->
+      <div class="sec-head mb16"><h2>大小球盤走勢</h2><div class="sec-line"></div></div>
+      <div style="background:var(--surface);border:1px solid var(--border-sub);margin-bottom:24px;overflow-x:auto;">
+        <table class="odds-table" style="min-width:600px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding-left:16px;">賽事</th>
+              <th>初盤</th>
+              <th>即時盤</th>
+              <th>大球水</th>
+              <th>小球水</th>
+              <th>AI 推薦</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:left;padding-left:16px;"><span style="font-weight:500;color:#fff;">巴西 vs 墨西哥</span></td>
+              <td>大/小 2.75</td>
+              <td class="odds-highlight">大/小 2.5</td>
+              <td class="odds-down">1.95 ↓</td>
+              <td class="odds-up">1.85 ↑</td>
+              <td style="color:var(--red);font-size:11px;font-weight:500;">推小球</td>
+            </tr>
+            <tr>
+              <td style="text-align:left;padding-left:16px;"><span style="font-weight:500;color:#fff;">德國 vs 蘇格蘭</span></td>
+              <td>大/小 2.5</td>
+              <td class="odds-highlight">大/小 2.75</td>
+              <td class="odds-up">1.88 ↑</td>
+              <td class="odds-down">1.92 ↓</td>
+              <td style="color:var(--green);font-size:11px;font-weight:500;">推大球</td>
+            </tr>
+            <tr>
+              <td style="text-align:left;padding-left:16px;"><span style="font-weight:500;color:#fff;">阿根廷 vs 伊拉克</span></td>
+              <td>大/小 2.5</td>
+              <td class="odds-highlight">大/小 2.5</td>
+              <td>1.90</td>
+              <td>1.90</td>
+              <td style="color:var(--muted);font-size:11px;">觀望</td>
+            </tr>
+            <tr>
+              <td style="text-align:left;padding-left:16px;"><span style="font-weight:500;color:#fff;">英格蘭 vs 塞內加爾</span></td>
+              <td>大/小 2.5</td>
+              <td class="odds-highlight">大/小 2.25</td>
+              <td class="odds-down">2.00 ↓</td>
+              <td class="odds-up">1.80 ↑</td>
+              <td style="color:var(--amber);font-size:11px;">⚠ 誘大留意</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- AI 誘盤警報 -->
+      <div class="sec-head mb16"><h2>誘盤警報</h2><div class="sec-line"></div><div class="sec-badge">⚠ TRAP ALERT</div></div>
+      <div class="ai-box">
+        <div class="ai-box-title">SHARP MONEY TRAP DETECTION</div>
+        <div id="ai-trap"><div class="ai-loading">AI 分析誘盤可能性</div></div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div>
+
+      <!-- 盤口解讀教學 -->
+      <div class="sec-head mb16"><h2>盤口解讀</h2><div class="sec-line"></div></div>
+      <div class="card mb24">
+        <div style="font-size:11px;color:var(--red);letter-spacing:2px;margin-bottom:14px;">如何讀盤</div>
+        <div style="font-size:12px;line-height:2;color:#bbb;">
+          <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border-sub);">
+            <span style="color:var(--green);font-weight:500;">讓球升 ↑</span><br>
+            市場資金流向主隊，莊家跟進加讓
+          </div>
+          <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border-sub);">
+            <span style="color:var(--red);font-weight:500;">讓球降 ↓</span><br>
+            客隊支持度提升，或主隊消息不利
+          </div>
+          <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border-sub);">
+            <span style="color:var(--amber);font-weight:500;">⚠ 讓球降但賠率升</span><br>
+            疑似誘盤！莊家故意吸引散戶押客隊
+          </div>
+          <div>
+            <span style="color:var(--muted);">水位平衡</span><br>
+            1.90/1.90 代表市場中性，兩邊資金相當
+          </div>
+        </div>
+      </div>
+
+      <!-- 市場資金流向 -->
+      <div class="sec-head mb16"><h2>資金流向</h2><div class="sec-line"></div></div>
+      <div class="card mb24">
+        <div id="ai-money-flow"><div class="ai-loading" style="font-size:12px;">分析中</div></div>
+      </div>
+
+      <!-- 今日最強盤口 -->
+      <div class="sec-head mb16"><h2>最強信號</h2><div class="sec-line"></div></div>
+      <div class="card">
+        <div id="ai-best-signal"><div class="ai-loading" style="font-size:12px;">尋找最強盤口訊號</div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer id="main-footer"></footer>
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const sys = '你是職業賭球盤口分析師，繁體中文，精準有力，每點一句話。';
+
+  renderAI('ai-odds-brief', sys,
+    '請搜尋 2026 FIFA 世界盃今日最新盤口動向，分析：1)哪場讓球變化最大 2)哪場有誘盤嫌疑 3)今日大小球整體走勢。各一句。');
+
+  renderAI('ai-trap', sys,
+    '請分析今日世界盃賽事中最可能出現誘盤的比賽，說明：1)哪場 2)為什麼懷疑是誘盤（讓球降但賠率反升？）3)建議如何應對。');
+
+  renderAI('ai-money-flow', sys,
+    '今日世界盃盤口，資金主要流向哪隊/哪種玩法？強隊還是冷門？大球還是小球？2-3句話。');
+
+  renderAI('ai-best-signal', sys,
+    '今日世界盃盤口中，哪一個玩法的盤口訊號最清晰、最值得跟進？說明比賽、玩法、理由。2-3句。');
+});
+</script>
+</body>
+</html>
